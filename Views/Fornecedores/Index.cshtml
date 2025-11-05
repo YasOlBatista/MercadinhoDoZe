@@ -1,0 +1,31 @@
+﻿@model List<Fornecedor>
+
+<h2>Fornecedores</h2>
+<a asp-action="Create" class="btn btn-outline-success">Criar</a>
+
+<br />
+<table class="table">
+	<thead>
+		<tr>
+			<th>Nome</th>
+			<th>Telefone</th>
+
+		</tr>
+	</thead>
+	<tbody>
+		@foreach (var fornecedor in Model)
+		{
+			<tr>
+				<td>@fornecedor.Nome</td>
+				<td>@fornecedor.Telefone</td>
+
+				<td>
+					<a asp-action="Edit" asp-route-id="@fornecedor.Id" class="btn btn-outline-success">Editar</a>
+					<a asp-action="Delete" asp-route-id="@fornecedor.Id" class="btn btn-outline-danger">Deletar</a>
+				</td>
+			</tr>
+		}
+	</tbody>
+
+</table>
+
